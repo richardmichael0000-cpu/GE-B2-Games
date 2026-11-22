@@ -13,6 +13,21 @@ A collection of short, classroom-ready HTML activities for **Gold Experience B2 
 
 Other reusable templates planned: Pelmanism, Grammar Auction, Gameshow Quiz, Group Sort, and Open the Box.
 
+## Self-study revision
+
+| Units | Focus | Lesson | Time |
+| --- | --- | --- | --- |
+| 2 and 4 | Semester 1 final exam revision: fixed phrases, collocations, compound nouns, photo comparison | [Revision 2 at home](revision/revision-2-units-2-and-4.html) | about 45 minutes |
+
+### Revision 2 at home
+
+- Built for students who missed Revision 2 in class (9AB7) and for any class to replay before the final.
+- One student, on a phone or computer: homework check, brain dump, Scavenger Hunt, worksheet Parts B–F, two recorded photo comparisons, Language Dice (6 rolls) and a one-try mini-test.
+- Only the first try scores. Wrong answers come back at the end of each part until they are right.
+- Progress saves in the browser on that device, so students can stop and come back.
+- The results screen shows each part's score, active time and attempt number, ready to screenshot for Teams. Recordings are saved by the student and uploaded separately.
+- Content matches the REV-L2 deck and worksheet. The answers are in the page code, so treat scores as practice evidence, not test results.
+
 ## How to run a game
 
 Open [the game library](index.html), select a game, and click **Full screen**.
@@ -57,6 +72,7 @@ GitHub Pages may take a little time to publish a newly configured site. The live
 - `index.html` — library homepage
 - `unit-4/say-it-differently.html` — Unit 4 listening warm-up
 - `unit-4/finish-the-sentence.html` — Unit 4 Use of English 2 speaking game
+- `revision/revision-2-units-2-and-4.html` — Revision 2 (Units 2 and 4) self-study lesson
 - `README.md` — instructions and development notes
 
 ## Design principles

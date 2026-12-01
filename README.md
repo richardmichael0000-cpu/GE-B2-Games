@@ -10,6 +10,7 @@ A collection of short, classroom-ready HTML activities for **Gold Experience B2 
 | --- | --- | --- | --- |
 | 4: The Heart of the City | Listening preparation: synonyms and paraphrases | [Say It Differently!](unit-4/say-it-differently.html) | 5–7 minutes |
 | 4: The Heart of the City | Use of English 2: prepositional phrase production | [Finish the Sentence!](unit-4/finish-the-sentence.html) | 5–10 minutes |
+| 1–5: Semester 1 revision | Harder vocabulary and phrases from the final test | [Test Vocabulary Hangman](revision/hangman-semester-1-test-vocab.html) | 10–15 minutes |
 
 Other reusable templates planned: Pelmanism, Grammar Auction, Gameshow Quiz, Group Sort, and Open the Box.
 
@@ -53,6 +54,15 @@ The Unit 4 game works offline once you save its HTML file. It needs no installat
 - Hosted as standalone HTML in this repository, playable offline after saving the file.
 - Previous Canva Random Sentence Maker remains at https://wisers.my.canva.site/random-sentence-maker but is no longer linked on the library homepage.
 
+### Revision game: Test Vocabulary Hangman (Units 1–5)
+
+- 33 harder words and phrases from the Semester 1 final test: the vocabulary tasks, Use of English Task 2, the reading text *Working in the news* and the listening options.
+- **Clue** button: the first press shows the meaning; the second shows the test sentence with a gap.
+- 7 wrong guesses per word. Click the on-screen letters or type on a keyboard; **Enter** for the next word.
+- **Reveal answer**, a Solved counter and **Full screen** for the classroom TV. Words come in a random order.
+- The two listening phrases use original sentences, so they do not give away any listening answers.
+- Edit the `ITEMS` list at the top of the script to change the words.
+
 ## Publish using GitHub Pages
 
 In this GitHub repository:
@@ -73,6 +83,7 @@ GitHub Pages may take a little time to publish a newly configured site. The live
 - `unit-4/say-it-differently.html` — Unit 4 listening warm-up
 - `unit-4/finish-the-sentence.html` — Unit 4 Use of English 2 speaking game
 - `revision/revision-2-units-2-and-4.html` — Revision 2 (Units 2 and 4) self-study lesson
+- `revision/hangman-semester-1-test-vocab.html` — Units 1–5 test vocabulary hangman
 - `README.md` — instructions and development notes
 
 ## Design principles

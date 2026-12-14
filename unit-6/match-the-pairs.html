@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the Pairs | Unit 6 Hidden Kingdoms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#123c2c;color:#fff;height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+h1{font-size:22px;margin:0 auto 0 0}
+button,select,label.btn{font:700 15px Arial;border:0;border-radius:9px;padding:9px 13px;background:#e9b345;color:#1d2a20;cursor:pointer}
+.team{background:#fff;opacity:.55}.team.on{opacity:1;outline:4px solid #7ee0a0}
+#board{flex:1;min-height:0;display:grid;gap:8px;padding:0 12px}
+.c{position:relative;border:0;border-radius:12px;background:#2c7a52;color:#fff;font:800 clamp(16px,2.6vw,36px) Arial;cursor:pointer;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px}
+.c.up{background:#fff;color:#123c2c}.c.done{background:#d9efdf;color:#123c2c;cursor:default}
+.c img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+.c .m{font-size:clamp(14px,1.9vw,26px);font-weight:600}
+#msg{min-height:56px;text-align:center;font-size:clamp(18px,2.4vw,30px);padding:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>Match the Pairs · Hidden Kingdoms</h1>
+<span id="teams"></span>
+<select id="pairs" aria-label="Number of pairs"><option value="10">10 pairs</option><option value="8">8 pairs</option><option value="6">6 pairs</option></select>
+<select id="n" aria-label="Number of teams"><option>2</option><option>3</option><option selected>4</option></select>
+<button id="new">New game</button>
+<label class="btn">Add pictures<input id="files" type="file" accept="image/*" multiple hidden></label>
+<button id="full">Full screen</button>
+</header>
+<div id="board"></div>
+<div id="msg" aria-live="polite"></div>
+<script>
+const WORDS=[
+['swoop','swoop','to fly down quickly to attack'],
+['prey','prey','an animal that is hunted and eaten'],
+['burrow','burrow','to dig a hole or tunnel in the ground'],
+['flash-flood','flash flood','a sudden flood after heavy rain'],
+['race-for-cover','race for cover','to run quickly to a place to hide'],
+['out-in-the-open','out in the open','with nothing to hide behind'],
+['getaway','getaway','an escape, especially from danger'],
+['nick-of-time','in the nick of time','just before it is too late'],
+['storyboard','storyboard','pictures showing what will be filmed'],
+['have-the-guts','have the guts','to be brave enough to do something scary']];
+const $=id=>document.getElementById(id), custom={};
+let open=[],scores=[],turn=0,left=0,timer;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function teams(){$('teams').innerHTML='';scores.forEach((s,i)=>{const b=document.createElement('button');b.className='team'+(i===turn?' on':'');b.textContent='Team '+(i+1)+': '+s;b.onclick=()=>{turn=i;teams()};$('teams').append(b,' ')})}
+function picture(el,w){
+  const img=new Image();img.alt='picture card';
+  img.onload=()=>{el.textContent='';el.append(img)};
+  el.innerHTML='<span class="m"></span>';el.firstChild.textContent=w[2];
+  img.src=custom[w[0]]||'images/'+w[0]+'.png';
+}
+function start(){
+  clearTimeout(timer);open=[];turn=0;scores=Array(+$('n').value).fill(0);
+  const use=shuffle([...WORDS]).slice(0,+$('pairs').value);left=use.length;
+  const cards=shuffle(use.flatMap(w=>[{w,pic:true},{w,pic:false}]));
+  const cols=left===10?5:4, rows=Math.ceil(cards.length/cols);
+  $('board').style.gridTemplate=`repeat(${rows},1fr)/repeat(${cols},1fr)`;
+  $('board').innerHTML='';
+  cards.forEach((c,i)=>{const b=document.createElement('button');b.className='c';b.textContent=i+1;b.n=i+1;b.card=c;b.onclick=()=>flip(b);$('board').append(b)});
+  $('msg').textContent='Turn two cards. Say the word. A pair wins one point.';teams();
+}
+function flip(b){
+  if(open.length===2||b.classList.contains('up')||b.classList.contains('done'))return;
+  b.classList.add('up');
+  if(b.card.pic)picture(b,b.card.w);else b.textContent=b.card.w[1];
+  open.push(b);if(open.length<2)return;
+  const [x,y]=open;
+  if(x.card.w===y.card.w&&x.card.pic!==y.card.pic){
+    [x,y].forEach(e=>e.classList.replace('up','done'));scores[turn]++;left--;open=[];teams();
+    $('msg').textContent=x.card.w[1]+' = '+x.card.w[2]+(left?'. Same team again.':'. Game over!');
+  }else{
+    $('msg').textContent='Not a pair. Remember where they are.';
+    timer=setTimeout(()=>{open.forEach(e=>{e.className='c';e.textContent=e.n});open=[];turn=(turn+1)%scores.length;teams()},2500);
+  }
+}
+$('new').onclick=start;$('pairs').onchange=start;$('n').onchange=start;
+$('files').onchange=e=>{for(const f of e.target.files)custom[f.name.replace(/\.[^.]+$/,'').toLowerCase()]=URL.createObjectURL(f);start()};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+start();
+</script>
+</body>
+</html>

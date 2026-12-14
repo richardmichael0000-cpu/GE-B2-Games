@@ -10,6 +10,7 @@ A collection of short, classroom-ready HTML activities for **Gold Experience B2 
 | --- | --- | --- | --- |
 | 4: The Heart of the City | Listening preparation: synonyms and paraphrases | [Say It Differently!](unit-4/say-it-differently.html) | 5–7 minutes |
 | 4: The Heart of the City | Use of English 2: prepositional phrase production | [Finish the Sentence!](unit-4/finish-the-sentence.html) | 5–10 minutes |
+| 6: Viewpoints | Reading preparation: blocking words | [Match the Pairs](unit-6/match-the-pairs.html) | 5–8 minutes |
 | 1–5: Semester 1 revision | Harder vocabulary and phrases from the final test | [Test Vocabulary Hangman](revision/hangman-semester-1-test-vocab.html) | 10–15 minutes |
 
 Other reusable templates planned: Pelmanism, Grammar Auction, Gameshow Quiz, Group Sort, and Open the Box.

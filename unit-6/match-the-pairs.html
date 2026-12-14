@@ -46,15 +46,22 @@ const $=id=>document.getElementById(id), custom={};
 let open=[],scores=[],turn=0,left=0,timer;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function teams(){$('teams').innerHTML='';scores.forEach((s,i)=>{const b=document.createElement('button');b.className='team'+(i===turn?' on':'');b.textContent='Team '+(i+1)+': '+s;b.onclick=()=>{turn=i;teams()};$('teams').append(b,' ')})}
+// Pictures load before anyone clicks. The meaning appears only if a picture cannot load.
+const cache={};
+function load(w){
+  const src=custom[w[0]]||'images/'+w[0]+'.png';
+  if(!cache[src]){const img=new Image();img.alt='picture card';img.onerror=()=>{img.failed=true;if(img.card)meaning(img.card,w)};img.src=src;cache[src]=img}
+  return cache[src];
+}
+function meaning(el,w){el.innerHTML='<span class="m"></span>';el.firstChild.textContent=w[2]}
 function picture(el,w){
-  const img=new Image();img.alt='picture card';
-  img.onload=()=>{el.textContent='';el.append(img)};
-  el.innerHTML='<span class="m"></span>';el.firstChild.textContent=w[2];
-  img.src=custom[w[0]]||'images/'+w[0]+'.png';
+  const img=load(w);img.card=el;
+  if(img.failed)meaning(el,w);else{el.textContent='';el.append(img)}
 }
 function start(){
   clearTimeout(timer);open=[];turn=0;scores=Array(+$('n').value).fill(0);
   const use=shuffle([...WORDS]).slice(0,+$('pairs').value);left=use.length;
+  WORDS.forEach(load);
   const cards=shuffle(use.flatMap(w=>[{w,pic:true},{w,pic:false}]));
   const cols=left===10?5:4, rows=Math.ceil(cards.length/cols);
   $('board').style.gridTemplate=`repeat(${rows},1fr)/repeat(${cols},1fr)`;

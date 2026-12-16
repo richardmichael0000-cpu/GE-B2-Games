@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1f1a"><title>Christmas five-minute fillers</title>
+<style>:root{--bg:radial-gradient(760px 430px at 8% -8%,#17533c 0,transparent 68%),radial-gradient(700px 430px at 100% 2%,#7a1f2b 0,transparent 68%),#0b1f1a;--bg2:#0f2b22;--fg:#f6fbf6;--dim:#a9c9b7;--dim2:#d7e8dc;--a1:#f1c453;--line:#ffffff33;--chip:#ffffff12;--chiph:#ffffff26;--cardbg:#ffffff10;--boardbg:#fffdf4;--boardsel:#14503a;--ansfg:#9b1c1c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--fg);font:18px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--bg);background-attachment:fixed}
+main{max-width:1280px;margin:auto;padding:26px 24px 40px}
+a{color:inherit}
+h1{margin:0;font-size:clamp(2.3rem,5vw,3.7rem);letter-spacing:-.025em;line-height:1.04}
+h1 em{font-style:normal;color:var(--a1)}
+.sub{margin:7px 0 0;color:var(--dim);font-size:1.05rem}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.swap{display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--chip);text-decoration:none;font-weight:700;white-space:nowrap}
+.swap:hover{background:var(--chiph)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button,select{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:inherit;padding:8px 18px}
+button:hover{background:var(--chiph)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg2);font-weight:700;border-color:var(--fg)}
+.go{background:var(--a1);border-color:var(--a1);color:#1d1705;font-weight:700}.go:hover{filter:brightness(1.1)}
+select option{color:#141936}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:13px}
+.card{--a:var(--a1);display:flex;flex-direction:column;gap:3px;padding:15px 17px;border-radius:17px;background:var(--cardbg);border:1px solid var(--line);border-top:4px solid var(--a);text-decoration:none;transition:transform .15s,background .15s}
+.card:hover{transform:translateY(-3px);background:var(--chiph)}
+.ico{font-size:1.75rem;line-height:1.1}
+.card strong{font-size:1.22rem;letter-spacing:-.01em}
+.meta{font-size:.8rem;color:var(--a);font-weight:700;letter-spacing:.02em}
+.card span:last-child{color:var(--dim2)}
+.card.picked{background:#fff;color:#141936;box-shadow:0 0 0 4px var(--a1)}
+.card.picked .meta,.card.picked span:last-child{color:#4a3d9c}
+h2{margin:32px 0 10px;font-size:1.45rem}
+.board{background:var(--boardbg);color:#181d3a;border-radius:20px;padding:20px 20px 24px;text-align:center}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center}
+.board button,.board select{border-color:#c7cbdd;background:#edeff7;color:#181d3a}
+.board button[aria-pressed=true]{background:var(--boardsel);color:#fff;border-color:var(--boardsel)}
+.board .go{background:var(--a1);border-color:var(--a1);color:#1d1705}
+#hint{font-size:1.3rem;margin:16px 0 6px;white-space:pre-line}
+.big{font-size:clamp(2rem,6vw,4rem);font-weight:800;letter-spacing:.06em;margin:10px 0 6px;overflow-wrap:anywhere;line-height:1.15}
+.ban{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.ban span{background:#ffe3e3;color:#9b1c1c;border:1px solid #f3b3b3;border-radius:999px;padding:6px 16px;font-size:1.25rem;font-weight:700}
+#answer{font-size:1.45rem;font-weight:700;color:var(--ansfg);min-height:1.5em;margin:10px 0 4px}
+#time{display:inline-block;min-width:4.4em;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+#time.done{color:#c0262d}
+footer{margin-top:20px;font-size:.85rem;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.card.speak{--a:#ff8f8f}.card.quiz{--a:#7fe0b0}.card.world{--a:#8fd3ff}body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 76% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 40% 32%,#fff,transparent),radial-gradient(2px 2px at 88% 44%,#fff,transparent),radial-gradient(1.6px 1.6px at 22% 62%,#fff,transparent),radial-gradient(2px 2px at 62% 76%,#fff,transparent),radial-gradient(1.6px 1.6px at 92% 82%,#fff,transparent),radial-gradient(1.6px 1.6px at 6% 88%,#fff,transparent)}main{position:relative}.big.long{font-size:clamp(1.5rem,3.4vw,2.5rem);letter-spacing:0;line-height:1.25}</style></head>
+<body><main>
+<div class="topbar"><div><h1>Christmas <em>fillers</em></h1><p class="sub">Five spare minutes in December. One screen, one round.</p></div>
+<a class="swap" href="five-minute-fillers.html">← Everyday fillers</a></div>
+<nav aria-label="Filter games"><button data-f="all" aria-pressed="true">All</button><button data-f="quiz" aria-pressed="false">Quiz</button><button data-f="speak" aria-pressed="false">Speaking</button><button data-f="world" aria-pressed="false">World</button><button class="go" id="pick">🎯 Pick one for us</button></nav>
+<section class="grid" aria-label="Online games">
+<a class="card world" data-cat="world" data-rep="1" href="https://www.dodothinks.online/quiz/christmas-around-the-world/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🗺️</span><strong>Christmas Around the World</strong><span class="meta">5–10 min · repeatable</span><span>Read a tradition, then click the country on the map. 27 countries.</span></a>
+<a class="card speak" data-cat="speak" data-rep="1" href="https://wordwall.net/resource/26863818/christmas-taboo-game-b2" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🙊</span><strong>Christmas Taboo B2</strong><span class="meta">5–10 min · repeatable</span><span>Describe the word on the card without saying the clue words.</span></a>
+<a class="card speak" data-cat="speak" data-rep="1" href="https://wordwall.net/resource/65726960/b2/christmas-herd-mentality-questions" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🐑</span><strong>Herd Mentality</strong><span class="meta">5–15 min · repeatable</span><span>Open a box, read the question. Points for matching the majority.</span></a>
+<a class="card quiz" data-cat="quiz" data-rep="1" href="https://ahaslides.com/library/games/christmas-emoji-quiz-guess-the-film-song-or-thing/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎬</span><strong>Christmas Emoji Quiz</strong><span class="meta">5 min · repeatable</span><span>Decode the emojis to name the film, song or thing.</span></a>
+<a class="card quiz" data-cat="quiz" data-rep="1" href="https://games4esl.com/esl-classroom-games/christmas-words-guessing-game/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎁</span><strong>Games4ESL Christmas</strong><span class="meta">5–10 min · repeatable</span><span>Six video games: guess the object, the food, What am I?, Top Five.</span></a>
+<a class="card quiz" data-cat="quiz" data-rep="1" href="https://play.howstuffworks.com/quiz/name-these-christmas-traditions-from-around-the-world" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🌍</span><strong>Traditions Quiz</strong><span class="meta">4 min · repeatable</span><span>Name the Christmas tradition from the description.</span></a>
+<a class="card world" data-cat="world" data-rep="1" href="https://www.sporcle.com/games/daran/christmas-map-quiz" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📍</span><strong>Christmas Map Quiz</strong><span class="meta">3–5 min · repeatable</span><span>Christmas questions answered by clicking the right country.</span></a>
+<a class="card quiz" data-cat="quiz" data-rep="1" href="https://santatracker.google.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎅</span><strong>Google Santa Tracker</strong><span class="meta">2–5 min · repeatable</span><span>A village of short games. Open in December only.</span></a></section>
+<h2>No internet? Play here</h2>
+<section class="board">
+<div class="tabs"><button data-m="taboo" aria-pressed="true">Christmas Taboo</button><button data-m="tf" aria-pressed="false">True or false</button><button data-m="emoji" aria-pressed="false">Emoji decode</button></div>
+<p id="hint"></p><div class="big" id="show"></div><div class="ban" id="ban"></div>
+<p id="answer" aria-live="polite"></p>
+<button class="go" id="start">Start</button> <button id="reveal">Reveal</button> <button id="next">Next round</button> <span id="time" role="timer"></span>
+</section>
+<footer>All eight sites were checked for this page, but not on the school network. Open each one once before the lesson. The three games above need no internet.</footer></main>
+<script>
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const cards=all('.card');
+all('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;
+all('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+cards.forEach(c=>{c.classList.remove('picked');
+c.hidden=!(f==='all'||(f==='rep'?c.dataset.rep==='1':c.dataset.cat===f));});});
+$('pick').onclick=()=>{const v=cards.filter(c=>!c.hidden),old=v.find(c=>c.classList.contains('picked'));
+cards.forEach(c=>c.classList.remove('picked'));
+const pool=v.filter(c=>c!==old).length?v.filter(c=>c!==old):v;
+const c=pool[Math.floor(Math.random()*pool.length)];
+c.classList.add('picked');c.scrollIntoView({block:'nearest'});c.focus();};
+
+const taboo=[["SLEIGH",["Santa","snow","reindeer"]],["CHIMNEY",["roof","Santa","smoke"]],["WREATH",["door","circle","holly"]],["MISTLETOE",["kiss","plant","hang"]],["CAROL",["song","sing","church"]],["STOCKING",["sock","fireplace","presents"]],["TINSEL",["tree","shiny","decoration"]],["BAUBLE",["ball","tree","hang"]],["ELF",["Santa","small","workshop"]],["ADVENT CALENDAR",["chocolate","December","window"]],["GINGERBREAD",["biscuit","house","man"]],["NATIVITY",["baby","stable","Jesus"]],["REINDEER",["Rudolph","Santa","animal"]],["FIREPLACE",["fire","warm","chimney"]],["WRAPPING PAPER",["present","cover","scissors"]],["FROST",["ice","cold","window"]]];
+const tf=[["In Japan, millions of families eat KFC for their Christmas meal.",1,"A 1974 advertising campaign, Kentucky for Christmas, started it."],
+["In Caracas, Venezuela, people roller-skate to the early church service.",1,"A long-standing tradition in the Venezuelan capital."],
+["In Catalonia, Spain, families keep a wooden log with a painted face and feed it sweets all December.",1,"It is called the Caga Tio, the Christmas log."],
+["In Iceland, children are visited by thirteen Yule Lads instead of one Santa.",1,"One arrives on each of the thirteen nights before Christmas."],
+["In Sweden, the city of Gavle builds a giant goat out of straw every Christmas.",1,"Built every year since 1966, and often burnt down."],
+["In Austria, a horned creature called Krampus frightens badly behaved children.",1,"He is Saint Nicholas's terrifying companion."],
+["In Italy, presents are brought by a witch called La Befana.",1,"She arrives on 6 January, flying on a broomstick."],
+["In Mexico, families act out Mary and Joseph looking for a room in the nights before Christmas.",1,"The tradition is called Las Posadas."],
+["In Vietnam, Christmas Day is a public holiday and all schools close.",0,"Christmas is widely celebrated here, but it is a normal working day."],
+["In Finland, it is illegal to say the word Christmas before December.",0,"Invented. No country has a law like that."],
+["In Germany, children must eat a whole raw onion before they open their presents.",0,"Invented."],
+["In Norway, people hide all their shoes on Christmas Eve so that trolls cannot take them.",0,"Invented."],
+["In Brazil, families throw their Christmas trees into the sea on New Year's Day.",0,"Invented."],
+["In Greece, children leave a bowl of hot soup for Santa instead of milk.",0,"Invented."]];
+const emoji=[["\u{1F3E0}\u{1F6AB}\u{1F466}","Home Alone"],["\u{1F7E2}\u{1F620}\u{1F384}","The Grinch"],["❄\u{1F451}","Frozen"],["\u{1F36A}\u{1F3E0}","Gingerbread house"],["\u{1F98C}\u{1F534}\u{1F443}","Rudolph the Red-Nosed Reindeer"],["\u{1F47B}\u{1F47B}\u{1F47B}\u{1F384}","A Christmas Carol"],["⛄\u{1F3A9}","The Snowman"],["\u{1F3B5}\u{1F515}\u{1F6F7}","Jingle Bells"],["\u{1F9E6}\u{1F525}","Christmas stocking"],["\u{1F384}⭐","Star on the tree"],["\u{1F95C}\u{1F94A}\u{1F934}","The Nutcracker"],["\u{1F354}\u{1F414}\u{1F385}","KFC at Christmas in Japan"]];
+let mode='taboo',i={taboo:0,tf:0,emoji:0},left=60,timer=null;
+function stop(){clearInterval(timer);timer=null;}
+function paint(){$('time').textContent=left+' s';$('time').classList.toggle('done',left===0);}
+function draw(){stop();left=60;$('answer').textContent='';$('ban').innerHTML='';
+$('time').hidden=mode!=='taboo';$('start').hidden=mode!=='taboo';$('reveal').hidden=mode==='taboo';$('show').classList.toggle('long',mode==='tf');
+if(mode==='taboo'){const c=taboo[i.taboo];
+$('hint').textContent='Describe this word to your team. You may not say any word below, or any part of the word itself.';
+$('show').textContent=c[0];$('ban').innerHTML=c[1].map(w=>'<span>'+w+'</span>').join('');}
+else if(mode==='tf'){$('hint').textContent='True or false? Teams vote, then one student explains why.';$('show').textContent=tf[i.tf][0];}
+else{$('hint').textContent='What is it? Teams write their answer, then show it together.';$('show').textContent=emoji[i.emoji][0];}
+paint();}
+all('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;all('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));i[mode]=i[mode];draw();});
+$('start').onclick=()=>{if(timer||left<=0)return;timer=setInterval(()=>{left--;paint();if(left<=0)stop();},1000);};
+$('reveal').onclick=()=>{stop();
+if(mode==='tf')$('answer').textContent=(tf[i.tf][1]?'TRUE — ':'FALSE — ')+tf[i.tf][2];
+else $('answer').textContent=emoji[i.emoji][1];};
+$('next').onclick=()=>{const n={taboo:taboo.length,tf:tf.length,emoji:emoji.length}[mode];i[mode]=(i[mode]+1)%n;draw();};
+draw();
+
+</script></body></html>

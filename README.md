@@ -13,6 +13,22 @@ A collection of short, classroom-ready HTML activities for **Gold Experience B2 
 | 6: Viewpoints | Reading preparation: blocking words | [Match the Pairs](unit-6/match-the-pairs.html) | 5–8 minutes |
 | 1–5: Semester 1 revision | Harder vocabulary and phrases from the final test | [Test Vocabulary Hangman](revision/hangman-semester-1-test-vocab.html) | 10–15 minutes |
 
+## Five-minute fillers
+
+For the teacher, not for a unit: a board of short games for when a few minutes are left.
+
+| Board | Contents | Time |
+| --- | --- | --- |
+| [Five-minute fillers](fillers/five-minute-fillers.html) | 17 online games, filtered by Words, World, Guess or Repeatable | 1–5 minutes |
+| [Christmas fillers](fillers/christmas-fillers.html) | 8 festive online games, Taboo cards, true or false, emoji decode | 2–15 minutes |
+
+- **Pick one for us** chooses at random from whatever the filter is showing, and never repeats the previous pick.
+- Games labelled **daily** give the same puzzle to all four classes and remember a finished round; **repeatable** ones give a new round each time. Wordle is linked as Wordle Unlimited for that reason.
+- Each board has an offline section that needs no internet: letter challenge, word scramble and category sprint on the everyday board; Christmas Taboo, true or false and emoji decode on the Christmas board.
+- The Christmas true-or-false round mixes six invented traditions with real ones, and each answer carries a one-line explanation.
+- Both files are standalone, so they also work saved to the Desktop. Keep them in the same folder or the link between the two boards breaks.
+- External sites were checked when the boards were built, but not on the school network. Open a game once before the lesson.
+
 Other reusable templates planned: Pelmanism, Grammar Auction, Gameshow Quiz, Group Sort, and Open the Box.
 
 ## Self-study revision
@@ -81,6 +97,8 @@ GitHub Pages may take a little time to publish a newly configured site. The live
 ## Structure
 
 - `index.html` — library homepage
+- `fillers/five-minute-fillers.html` — five-minute filler games board
+- `fillers/christmas-fillers.html` — Christmas filler games board
 - `unit-4/say-it-differently.html` — Unit 4 listening warm-up
 - `unit-4/finish-the-sentence.html` — Unit 4 Use of English 2 speaking game
 - `revision/revision-2-units-2-and-4.html` — Revision 2 (Units 2 and 4) self-study lesson

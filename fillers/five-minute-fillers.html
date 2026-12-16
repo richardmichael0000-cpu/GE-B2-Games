@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10142b"><title>Five-minute fillers</title>
+<style>:root{--bg:radial-gradient(900px 500px at 10% -5%,#3b2f7a 0,transparent 70%),radial-gradient(800px 500px at 100% 0,#0f5c6e 0,transparent 70%),#10142b;--bg2:#141936;--fg:#f5f7ff;--dim:#b9c2e8;--dim2:#d6dcf5;--a1:#ffd166;--line:#ffffff38;--chip:#ffffff14;--chiph:#ffffff2b;--cardbg:#ffffff12;--boardbg:#fffdf6;--boardsel:#2a2f63;--ansfg:#8a1c4a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--fg);font:18px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--bg);background-attachment:fixed}
+main{max-width:1280px;margin:auto;padding:26px 24px 40px}
+a{color:inherit}
+h1{margin:0;font-size:clamp(2.3rem,5vw,3.7rem);letter-spacing:-.025em;line-height:1.04}
+h1 em{font-style:normal;color:var(--a1)}
+.sub{margin:7px 0 0;color:var(--dim);font-size:1.05rem}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.swap{display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--chip);text-decoration:none;font-weight:700;white-space:nowrap}
+.swap:hover{background:var(--chiph)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button,select{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:inherit;padding:8px 18px}
+button:hover{background:var(--chiph)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg2);font-weight:700;border-color:var(--fg)}
+.go{background:var(--a1);border-color:var(--a1);color:#1d1705;font-weight:700}.go:hover{filter:brightness(1.1)}
+select option{color:#141936}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:13px}
+.card{--a:var(--a1);display:flex;flex-direction:column;gap:3px;padding:15px 17px;border-radius:17px;background:var(--cardbg);border:1px solid var(--line);border-top:4px solid var(--a);text-decoration:none;transition:transform .15s,background .15s}
+.card:hover{transform:translateY(-3px);background:var(--chiph)}
+.ico{font-size:1.75rem;line-height:1.1}
+.card strong{font-size:1.22rem;letter-spacing:-.01em}
+.meta{font-size:.8rem;color:var(--a);font-weight:700;letter-spacing:.02em}
+.card span:last-child{color:var(--dim2)}
+.card.picked{background:#fff;color:#141936;box-shadow:0 0 0 4px var(--a1)}
+.card.picked .meta,.card.picked span:last-child{color:#4a3d9c}
+h2{margin:32px 0 10px;font-size:1.45rem}
+.board{background:var(--boardbg);color:#181d3a;border-radius:20px;padding:20px 20px 24px;text-align:center}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center}
+.board button,.board select{border-color:#c7cbdd;background:#edeff7;color:#181d3a}
+.board button[aria-pressed=true]{background:var(--boardsel);color:#fff;border-color:var(--boardsel)}
+.board .go{background:var(--a1);border-color:var(--a1);color:#1d1705}
+#hint{font-size:1.3rem;margin:16px 0 6px;white-space:pre-line}
+.big{font-size:clamp(2rem,6vw,4rem);font-weight:800;letter-spacing:.06em;margin:10px 0 6px;overflow-wrap:anywhere;line-height:1.15}
+.ban{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.ban span{background:#ffe3e3;color:#9b1c1c;border:1px solid #f3b3b3;border-radius:999px;padding:6px 16px;font-size:1.25rem;font-weight:700}
+#answer{font-size:1.45rem;font-weight:700;color:var(--ansfg);min-height:1.5em;margin:10px 0 4px}
+#time{display:inline-block;min-width:4.4em;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+#time.done{color:#c0262d}
+footer{margin-top:20px;font-size:.85rem;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.card.world{--a:#4fd6c2}.card.guess{--a:#ff8fab}</style></head>
+<body><main>
+<div class="topbar"><div><h1>Five-minute <em>fillers</em></h1><p class="sub">One screen. One round. No student phones.</p></div>
+<a class="swap" href="christmas-fillers.html">🎄 Christmas fillers →</a></div>
+<nav aria-label="Filter games"><button data-f="all" aria-pressed="true">All</button><button data-f="words" aria-pressed="false">Words</button><button data-f="world" aria-pressed="false">World</button><button data-f="guess" aria-pressed="false">Guess</button><button data-f="rep" aria-pressed="false">Repeatable</button><button class="go" id="pick">🎯 Pick one for us</button></nav>
+<section class="grid" aria-label="Online games">
+<a class="card words" data-cat="words" data-rep="1" href="https://incoherency.co.uk/countdown/game/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🔠</span><strong>Countdown</strong><span class="meta">2 min · repeatable</span><span>Find the longest word from nine letters.</span></a>
+<a class="card words" data-cat="words" data-rep="1" href="https://wordleunlimited.org/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🟩</span><strong>Wordle Unlimited</strong><span class="meta">3–5 min · repeatable</span><span>Guess the five-letter word in six tries. A new word every round.</span></a>
+<a class="card words" data-cat="words" data-rep="1" href="https://learnenglish.britishcouncil.org/free-resources/vocabulary/games/wordshake" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎲</span><strong>Wordshake</strong><span class="meta">3 min · repeatable</span><span>Write as many words as you can from the grid.</span></a>
+<a class="card words" data-cat="words" data-rep="1" href="https://thewordsearch.com/hangman/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">✏️</span><strong>Hangman</strong><span class="meta">2–4 min · repeatable</span><span>Vote on a letter. Reveal the mystery word.</span></a>
+<a class="card words" data-cat="words" data-rep="0" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🔗</span><strong>Connections</strong><span class="meta">3–5 min · daily</span><span>Find four groups of four related words.</span></a>
+<a class="card words" data-cat="words" data-rep="0" href="https://wafflegame.net/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🧇</span><strong>Waffle</strong><span class="meta">3–5 min · daily</span><span>Swap letters until all six words are correct.</span></a>
+<a class="card words" data-cat="words" data-rep="0" href="https://squaredle.app/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🔤</span><strong>Squaredle</strong><span class="meta">3–5 min · daily</span><span>Join neighbouring letters to make words.</span></a>
+<a class="card words" data-cat="words" data-rep="0" href="https://contexto.me/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🧠</span><strong>Contexto</strong><span class="meta">3–5 min · daily</span><span>Find the secret word. Each guess shows how close you are.</span></a>
+<a class="card world" data-cat="world" data-rep="0" href="https://worldle.teuteuf.fr/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🗺️</span><strong>Worldle</strong><span class="meta">2–4 min · daily</span><span>Name the country from its outline.</span></a>
+<a class="card world" data-cat="world" data-rep="0" href="https://www.flagle.io/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🚩</span><strong>Flagle</strong><span class="meta">2–4 min · daily</span><span>Guess the country as the flag is revealed.</span></a>
+<a class="card world" data-cat="world" data-rep="0" href="https://globle-game.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🌍</span><strong>Globle</strong><span class="meta">3–5 min · daily</span><span>Find the mystery country. Hotter colours are closer.</span></a>
+<a class="card world" data-cat="world" data-rep="0" href="https://travle.earth/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🧭</span><strong>Travle</strong><span class="meta">3–5 min · daily</span><span>Link two countries through their neighbours.</span></a>
+<a class="card world" data-cat="world" data-rep="0" href="https://timeguessr.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📷</span><strong>TimeGuessr</strong><span class="meta">2–5 min · one photo</span><span>Look for clues: when and where was this taken?</span></a>
+<a class="card world" data-cat="world" data-rep="0" href="https://www.foodguessr.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🍜</span><strong>FoodGuessr</strong><span class="meta">2–5 min · one dish</span><span>Which country is this dish from?</span></a>
+<a class="card guess" data-cat="guess" data-rep="1" href="https://wikitrivia.tomjwatson.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⏳</span><strong>Wikitrivia</strong><span class="meta">2–4 min · repeatable</span><span>Place an event on the timeline.</span></a>
+<a class="card guess" data-cat="guess" data-rep="1" href="https://playhigherlower.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">↕️</span><strong>Higher or Lower</strong><span class="meta">1–3 min · repeatable</span><span>Vote higher or lower. Pick the topic before projecting.</span></a>
+<a class="card guess" data-cat="guess" data-rep="0" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🛒</span><strong>Costcodle</strong><span class="meta">2–3 min · daily</span><span>Guess one Costco price in US dollars.</span></a></section>
+<h2>No internet? Play here</h2>
+<section class="board">
+<div class="tabs"><button data-m="letters" aria-pressed="true">Letter challenge</button><button data-m="scramble" aria-pressed="false">Unit word scramble</button><button data-m="cats" aria-pressed="false">Category sprint</button><label id="classwrap">Class <select id="class"><option value="0">9AB4</option><option value="1">9AB5</option><option value="2">9AB6</option><option value="3">9AB7</option></select></label></div>
+<p id="hint"></p><div class="big" id="show"></div><div class="ban" id="ban"></div>
+<p id="answer" aria-live="polite"></p>
+<button class="go" id="start">Start</button> <button id="reveal">Reveal</button> <button id="next">Next round</button> <span id="time" role="timer"></span>
+</section>
+<footer>Games marked <strong>daily</strong> give the same puzzle to every class and remember a finished round. Pick a <strong>repeatable</strong> one when you are teaching the same lesson four times.</footer></main>
+<script>
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const cards=all('.card');
+all('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;
+all('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+cards.forEach(c=>{c.classList.remove('picked');
+c.hidden=!(f==='all'||(f==='rep'?c.dataset.rep==='1':c.dataset.cat===f));});});
+$('pick').onclick=()=>{const v=cards.filter(c=>!c.hidden),old=v.find(c=>c.classList.contains('picked'));
+cards.forEach(c=>c.classList.remove('picked'));
+const pool=v.filter(c=>c!==old).length?v.filter(c=>c!==old):v;
+const c=pool[Math.floor(Math.random()*pool.length)];
+c.classList.add('picked');c.scrollIntoView({block:'nearest'});c.focus();};
+
+const letters=[["NETPALTBA","PLANET, TABLET, PLANT"],["OFHESBLKO","BOOKSHELF"],["EOHRSKWTE","WORKSHEET"],["OSLMRCASO","CLASSROOM"]];
+const words=[["DETENTION","Staying after school as a punishment"],["TROPHY","The cup that the winners lift"],["RELIEVED","How you feel when a worry is over"],["TIMETABLE","It shows your lessons and their times"],["SPECTATORS","The people who watch a match"],["PETRIFIED","Extremely frightened"],["OPPONENT","The player or team you play against"],["DETERMINED","Nothing will stop you"],["REMOTE","Far away from towns and people"],["THRILLED","Very excited and pleased"],["SYLLABUS","All the topics you study in a course"],["OVERCROWDED","Far too full of people"]];
+const cats=["A school subject · a food · a country · a job","An animal · a sport · a feeling · something in a bag","A city · a verb · an adjective · something in nature","A film type · a hobby · a place in town · a drink"];
+const times={letters:60,scramble:30,cats:60};
+let mode='letters',i={letters:0,scramble:0,cats:0},left=60,timer=null,catL='B';
+function stop(){clearInterval(timer);timer=null;}
+function paint(){$('time').textContent=left+' s';$('time').classList.toggle('done',left===0);}
+function scram(w){let s=w;while(s===w){const a=[...w];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}s=a.join('');}return s;}
+function draw(){stop();left=times[mode];$('answer').textContent='';$('ban').textContent='';
+$('classwrap').hidden=mode!=='letters';$('reveal').hidden=mode==='cats';
+if(mode==='letters'){$('hint').textContent='Write the longest English word you can. Use each letter only as often as it appears.';$('show').textContent=[...letters[i.letters][0]].join(' ');}
+else if(mode==='scramble'){const w=words[i.scramble];$('hint').textContent='Unscramble the word. Clue: '+w[1];$('show').textContent=[...scram(w[0])].join(' ');}
+else{const a='BCDFGHLMPRST';let l;do{l=a[Math.floor(Math.random()*a.length)];}while(l===catL);catL=l;
+$('hint').textContent='One word for each, all starting with this letter. Write them down.\n'+cats[i.cats];$('show').textContent=l;}
+paint();}
+all('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;all('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+$('class').onchange=e=>{i.letters=+e.target.value;draw();};
+$('start').onclick=()=>{if(timer||left<=0)return;timer=setInterval(()=>{left--;paint();if(left<=0)stop();},1000);};
+$('reveal').onclick=()=>{stop();$('answer').textContent=mode==='letters'?'For example: '+letters[i.letters][1]:words[i.scramble][0];};
+$('next').onclick=()=>{const n={letters:letters.length,scramble:words.length,cats:cats.length}[mode];
+i[mode]=(i[mode]+1)%n;if(mode==='letters')$('class').value=i.letters;draw();};
+draw();
+
+</script></body></html>

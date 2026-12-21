@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Collocations Advent Calendar</title>
+<meta name="claude:search" content="A Christmas advent calendar memory game for English lessons. Twenty-four numbered doors hide twelve verbs and twelve nouns; players open two doors at a time and keep them open when the verb and noun make a real Christmas collocation, such as wrap the presents. Two teams score points and the turn passes on a miss. It looks like a gold-and-green advent calendar on a night sky with falling snow, and plays like pelmanism, pairs or the concentration card game.">
+<style>
+:root{
+  --night:#0c2219; --night-2:#123024; --gold:#e8b44c; --gold-2:#c8912f;
+  --cream:#fdf6e6; --green:#1e5b32; --red:#b32026; --verb:#f3c969; --noun:#7fc4a0;
+  --ink:#0b1a14; --shadow:0 6px 0 rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(130% 95% at 50% 0%,#17402f 0%,var(--night) 55%,#06130e 100%);
+  color:var(--cream);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1500px;margin:0 auto;padding:14px 18px 28px;position:relative;z-index:2}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin-bottom:10px}
+h1{margin:0;font-size:clamp(22px,3.1vw,38px);letter-spacing:.5px;color:var(--gold);
+   text-shadow:0 2px 0 #000,0 0 22px rgba(232,180,76,.28)}
+h1 small{display:block;font-size:clamp(12px,1.25vw,16px);letter-spacing:2px;color:var(--noun);
+   text-transform:uppercase;font-weight:400;margin-top:4px}
+.task{flex:1 1 320px;min-width:260px;font-size:clamp(13px,1.3vw,17px);line-height:1.45;color:#dff0e4}
+.task b{color:var(--gold)}
+</style>
+<header class="top">
+  <h1>Advent Calendar<small>Verb + noun &middot; open two doors</small></h1>
+  <p class="task">Open two doors. If the <b>verb</b> and the <b>noun</b> make a real Christmas
+     phrase, the doors stay open and your team scores. If not, they close and the turn passes.</p>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  background:rgba(0,0,0,.28);border:1px solid rgba(232,180,76,.3);border-radius:12px;padding:9px 12px;margin-bottom:14px}
+.team{display:flex;align-items:center;gap:9px;padding:6px 14px;border-radius:9px;
+  border:2px solid transparent;background:rgba(255,255,255,.05);transition:.18s}
+.team.on{border-color:var(--gold);background:rgba(232,180,76,.16);box-shadow:0 0 16px rgba(232,180,76,.25)}
+.team .nm{font-size:15px;letter-spacing:1px;text-transform:uppercase}
+.team .sc{font-size:26px;font-weight:bold;color:var(--gold);min-width:1.4em;text-align:center}
+.spacer{flex:1 1 auto}
+.btn{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid rgba(255,255,255,.25);
+  border-radius:9px;padding:8px 15px;font-size:14px;cursor:pointer;transition:.15s}
+.btn:hover{background:rgba(232,180,76,.22);border-color:var(--gold)}
+.btn[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:bold}
+.count{font-size:15px;color:#bcd8c6}
+.count b{color:var(--gold);font-size:20px}
+</style>
+<div class="bar">
+  <div class="team on" id="t1"><span class="nm">Team 1</span><span class="sc" id="s1">0</span></div>
+  <div class="team" id="t2"><span class="nm">Team 2</span><span class="sc" id="s2">0</span></div>
+  <span class="count">Found <b id="found">0</b> / 12</span>
+  <span class="spacer"></span>
+  <button class="btn" id="teamBtn" aria-pressed="true">Teams on</button>
+  <button class="btn" id="revealBtn">Reveal all</button>
+  <button class="btn" id="againBtn">New game</button>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(4,1fr);gap:7px}}
+.cell{position:relative;aspect-ratio:1/.82;perspective:900px;z-index:1}
+.cell.open{z-index:3}
+.card{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:6px;font-size:clamp(11px,1.15vw,19px);font-weight:bold;line-height:1.15;
+  background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.card.verb{background:var(--verb)}
+.card.noun{background:var(--noun)}
+.door{position:absolute;inset:0;border-radius:10px;cursor:pointer;border:0;padding:0;
+  background:linear-gradient(150deg,var(--gold) 0%,var(--gold-2) 55%,#a9761f 100%);
+  color:var(--ink);font-size:clamp(15px,1.9vw,30px);font-weight:bold;
+  box-shadow:var(--shadow),inset 0 0 0 3px rgba(255,255,255,.28);
+  transform-origin:left center;
+  transition:transform .42s cubic-bezier(.3,.9,.3,1),opacity .3s ease .08s,box-shadow .2s}
+.door:hover{box-shadow:var(--shadow),inset 0 0 0 3px #fff,0 0 20px rgba(232,180,76,.55)}
+.door:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cell.open .door{transform:rotateY(-100deg);opacity:0;pointer-events:none}
+.cell.done .card{box-shadow:inset 0 0 0 4px var(--green),0 0 22px rgba(127,196,160,.5)}
+.cell.done{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+.cell.wrong .card{box-shadow:inset 0 0 0 4px var(--red)}
+</style>
+<div class="grid" id="grid"></div>
+
+<style>
+.found{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;min-height:36px}
+.chip{background:rgba(127,196,160,.16);border:1px solid var(--noun);border-radius:20px;
+  padding:5px 14px;font-size:clamp(12px,1.15vw,17px)}
+.chip b{color:var(--verb)}
+.msg{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);z-index:40;
+  background:var(--cream);color:var(--ink);border:4px solid var(--gold);border-radius:14px;
+  padding:14px 30px;font-size:clamp(18px,2.6vw,34px);font-weight:bold;box-shadow:0 14px 40px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:.25s;text-align:center}
+.msg.show{opacity:1;transform:translate(-50%,0)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) rotate(260deg)}}
+</style>
+<div class="found" id="foundList"></div>
+
+</div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+<script>
+const PAIRS=[
+ ["wrap","the presents"],["decorate","the tree"],["hang","the stockings"],
+ ["light","the candles"],["sing","carols"],["pull","a cracker"],
+ ["post","the cards"],["make","a wish"],["throw","a snowball"],
+ ["roast","the turkey"],["set","the table"],["tell","a joke"]
+];
+const grid=document.getElementById('grid'),msg=document.getElementById('msg'),
+      foundList=document.getElementById('foundList');
+let cells=[],first=null,busy=false,found=0,turn=0,scores=[0,0],teams=true;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function build(){
+  grid.innerHTML='';foundList.innerHTML='';cells=[];first=null;busy=false;found=0;
+  scores=[0,0];turn=0;paint();
+  const deck=shuffle(PAIRS.flatMap(([v,n],i)=>[{p:i,t:'verb',w:v},{p:i,t:'noun',w:n}]));
+  deck.forEach((c,i)=>{
+    const cell=document.createElement('div');cell.className='cell';
+    cell.innerHTML='<div class="card '+c.t+'">'+c.w+'</div>'+
+      '<button class="door" aria-label="Door '+(i+1)+'">'+(i+1)+'</button>';
+    cell.querySelector('.door').addEventListener('click',()=>pick(i));
+    grid.appendChild(cell);cells.push({cell,...c,done:false});
+  });
+}
+
+function pick(i){
+  const c=cells[i];
+  if(busy||c.done||c.cell.classList.contains('open'))return;
+  c.cell.classList.add('open');
+  if(first===null){first=i;return}
+  const a=cells[first],b=c;busy=true;
+  if(a.p===b.p&&a.t!==b.t){
+    const [v,n]=PAIRS[a.p];
+    a.done=b.done=true;found++;
+    a.cell.classList.add('done');b.cell.classList.add('done');
+    if(teams)scores[turn]++;
+    const chip=document.createElement('span');chip.className='chip';
+    chip.innerHTML='<b>'+v+'</b> '+n;foundList.appendChild(chip);
+    paint();flash(v+' '+n+'  \u2713',700);
+    first=null;busy=false;
+    if(found===PAIRS.length)setTimeout(win,650);
+  }else{
+    a.cell.classList.add('wrong');b.cell.classList.add('wrong');
+    setTimeout(()=>{
+      [a,b].forEach(x=>x.cell.classList.remove('open','wrong'));
+      first=null;busy=false;if(teams){turn=1-turn;paint()}
+    },1250);
+  }
+}
+
+function paint(){
+  document.getElementById('s1').textContent=scores[0];
+  document.getElementById('s2').textContent=scores[1];
+  document.getElementById('found').textContent=found;
+  document.getElementById('t1').classList.toggle('on',teams&&turn===0);
+  document.getElementById('t2').classList.toggle('on',teams&&turn===1);
+  document.getElementById('t1').style.display=teams?'':'none';
+  document.getElementById('t2').style.display=teams?'':'none';
+}
+
+let timer;
+function flash(t,ms){msg.textContent=t;msg.classList.add('show');
+  clearTimeout(timer);timer=setTimeout(()=>msg.classList.remove('show'),ms)}
+
+function win(){
+  let t='All 12 found!  Merry Christmas!';
+  if(teams)t=scores[0]===scores[1]?'A draw! '+scores[0]+' each':
+    'Team '+(scores[0]>scores[1]?1:2)+' wins '+Math.max(...scores)+'\u2013'+Math.min(...scores);
+  flash(t,6000);
+}
+
+document.getElementById('againBtn').onclick=build;
+document.getElementById('revealBtn').onclick=()=>{
+  cells.forEach(c=>c.cell.classList.add('open'));busy=true;flash('Answers shown',1400)};
+document.getElementById('teamBtn').onclick=e=>{
+  teams=!teams;e.target.setAttribute('aria-pressed',teams);
+  e.target.textContent=teams?'Teams on':'Teams off';paint()};
+
+const snow=document.getElementById('snow');
+for(let i=0;i<34;i++){const f=document.createElement('div');f.className='flake';
+  f.textContent='\u2744';f.style.left=Math.random()*100+'%';
+  f.style.fontSize=(9+Math.random()*16)+'px';
+  f.style.animationDuration=(7+Math.random()*11)+'s';
+  f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+
+build();
+</script>
+</body>
+</html>

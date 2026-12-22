@@ -22,7 +22,7 @@ For the teacher, not for a unit: a board of short games for when a few minutes a
 | --- | --- | --- |
 | [Five-minute fillers](fillers/five-minute-fillers.html) | 17 online games, filtered by Words, World, Guess or Repeatable | 1–5 minutes |
 | [Christmas fillers](fillers/christmas-fillers.html) | 8 festive online games, Taboo cards, true or false, emoji decode | 2–15 minutes |
-| [Guess That Cheese](fillers/guess-that-cheese.html) | 13 photo questions, four choices each; photos load from Wikimedia Commons | 5 minutes |
+| [Guess That Cheese](fillers/guess-that-cheese.html) | For teachers. Round 1: 13 photo questions (photos load from Wikimedia Commons). Round 2: 12 wine and food pairings | 10 minutes |
 
 - **Pick one for us** chooses at random from whatever the filter is showing, and never repeats the previous pick.
 - Games labelled **daily** give the same puzzle to all four classes and remember a finished round; **repeatable** ones give a new round each time. Wordle is linked as Wordle Unlimited for that reason.
